@@ -1,4 +1,5 @@
 const paths={
+  grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
   down:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',chev:'M6 9l6 6 6-6',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
   expand:'M6 18L18 6M7 6h11v11', copy:'M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V9q0-1 1-1M15 5V3H3v12h2',

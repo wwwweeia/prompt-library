@@ -29,14 +29,14 @@
 </div></header>
 <main class="frame layout">
   <aside id="sidebar" aria-label="方法目录">
-    <div class="scope" aria-label="来源">
-      <button data-source="" aria-pressed="true">全部</button>
-      <button data-source="personal" aria-pressed="false">我的</button>
-      <button data-source="fabric" aria-pressed="false">Fabric 精选</button>
-    </div>
-    <div class="line toolbar">
-      <label><span class="sr">按分类筛选</span><select id="cat"><option value="">全部分类</option></select><span data-icon="chev"></span></label>
-      <span id="count" role="status"></span>
+    <div class="filters">
+      <div class="scope" role="group" aria-label="来源">
+        <button data-source="" aria-pressed="true">全部</button>
+        <button data-source="personal" aria-pressed="false">我的</button>
+        <button data-source="fabric" aria-pressed="false">Fabric 精选</button>
+      </div>
+      <div id="categories" role="group" aria-label="按分类筛选"></div>
+      <span id="count" role="status" class="sr"></span>
     </div>
     <div id="results"></div>
   </aside>

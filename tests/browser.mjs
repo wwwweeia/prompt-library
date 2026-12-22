@@ -21,8 +21,36 @@ try {
   const search=async term=>q('#query').fill(term);
   const copied=async selector=>{await click(selector);return p.evaluate(()=>window.testCopy)};
   const rows=loadLibrary();
+  const category=name=>'[data-category="'+name+'"]';
+  const selected=async name=>{
+    assert.equal(await q('#categories [aria-pressed=true]').getAttribute('data-category'),name);
+    assert.equal(await q('#results button').count(),Number(await text(category(name)+' small')));
+  };
   await p.goto(address+'/');
   assert.equal(await q('#results button').count(),rows.length);
+  assert.equal(await q('#sidebar select').count(),0);
+  const groups=[...new Set(rows.map(r=>r.category))];
+  assert.equal(await q('#categories button').count(),groups.length+1);
+  for(const name of groups){
+    await click(category(name));await selected(name);
+    const expected=rows.filter(r=>r.category===name).map(r=>r.id);
+    assert.deepEqual(await q('#results button').evaluateAll(els=>els.map(el=>Number(el.dataset.id))),expected);
+  }
+  await click(category(''));
+  await click(entry(32));await click('#contrast summary');
+  await click(category('开发与测试'));
+  assert.equal(await text('#title'),'最小改动实现');
+  assert.ok(await q('#excerpt').isVisible());
+  await click('[data-source="fabric"]');
+  await selected('开发与测试');
+  assert.equal(await q('#results button').count(),rows.filter(r=>r.pattern&&r.category==='开发与测试').length);
+  await search('代码审查');
+  assert.equal(await q('#results button').count(),1);
+  assert.ok(await q(category('研究与学习')).isDisabled());
+  await click(category('开发与测试'));await selected('');
+  assert.equal(await q('#query').inputValue(),'代码审查');
+  await search('');await click('[data-source=""]');
+  console.log('分类直达、阅读位置、搜索数量和来源联动通过');
   await p.goto(address+'/#fabric/39');
   await q('#title').filter({hasText:'从阅读中提炼洞察'}).waitFor();
   assert.equal(await q('#results button').count(),rows.filter(r=>r.pattern).length);
@@ -80,9 +108,19 @@ try {
   await search('查脚本');await click('#useTab');await q('#versions button').filter({hasText:'原文'}).click();
   assert.equal(await copied('#copy'), rows.find(r=>r.id===38).raw);
   await click('#studyTab');await search('extract_wisdom');assert.ok((await text('#title')).includes('洞察'));
+  await search('');await click(category('需求与协作'));await selected('需求与协作');
+  await click(category(''));await selected('');
   console.log('组合、冲突边界、变量、临时编辑、离线回读及复制内容通过');
   for(const width of [320,390,768,820,1024,1440]){
     await p.setViewportSize({width,height:840});
+    if(width<=780 && !await q('#sidebar').isVisible())await click('#back');
+    const visible=await q('#categories button').evaluateAll(buttons=>buttons.every(b=>{
+      const box=b.getBoundingClientRect();
+      return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight&&b.scrollWidth<=b.clientWidth;
+    }));
+    assert.ok(visible,'分类应全部可见 '+width);
+    await click(category('工程治理'));await selected('工程治理');
+    await click(category('工程治理'));await selected('');
     await search('先别改');await click(entry(34));
     assert.ok(await q('#reader').isVisible());
     await click('#useTab');await q('#suggest button').first().click();

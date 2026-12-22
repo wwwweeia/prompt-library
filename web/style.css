@@ -37,6 +37,16 @@ kbd{font:13px/1.5 ui-monospace,monospace;border:1px solid #d8dfdb;border-radius:
 .layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:26px;padding-block:22px;height:calc(100vh - var(--top) - 1px);height:calc(100dvh - var(--top) - 1px);min-height:480px}
 #sidebar,#reader,#empty{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#d4dfd8 transparent}
 #sidebar{display:flex;flex-direction:column;overflow:hidden}
+.filters{flex:none;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+#categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:13px}
+.topic-filter{gap:7px;padding:7px 10px;min-width:0;justify-content:flex-start;line-height:1.4;font-size:13px;font-weight:500;
+  border:1px solid var(--line);border-radius:9px;background:#ffffffa6;color:var(--text)}
+.topic-filter .icon{width:16px;height:16px;color:var(--tint)}
+.topic-filter small{margin-left:auto;font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}
+.topic-filter:enabled:hover{border-color:#a4c5b6}
+.topic-filter[aria-pressed=true],.topic-filter[aria-pressed=true]:enabled:hover{background:var(--green);border-color:var(--green);color:white;font-weight:600}
+.topic-filter[aria-pressed=true] :is(.icon,small){color:inherit}
+.topic-filter[aria-pressed=true] small{opacity:.92}
 .scope{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:3px;background:#e8ece7;border-radius:12px;padding:4px}
 .scope button{color:#536760;padding:7px 3px;font-weight:500;gap:6px}
 .scope button[aria-pressed=true]{background:#fff;color:var(--green);font-weight:650;box-shadow:0 1px 4px #233b2e14}
@@ -151,6 +161,7 @@ dialog .line{justify-content:space-between;margin-bottom:13px}
 #empty>span .icon{height:30px;width:30px;color:var(--dim)}
 @media(max-width:1100px){
   :root{--rail:275px;--top:70px}
+  .topic-filter{padding-inline:8px;gap:5px}
   .layout,.mast>.line{gap:18px}
   .frame{width:95%}
   .sheet{padding:21px 27px 34px}
@@ -160,6 +171,9 @@ dialog .line{justify-content:space-between;margin-bottom:13px}
 }
 @media(max-width:930px){
   :root{--rail:243px}
+  #categories{gap:5px}
+  .topic-filter{padding-inline:6px;gap:4px}
+  .topic-filter .icon{width:14px;height:14px}
   .layout{padding-block:14px;gap:13px}
   #art{display:none}
   #quick{padding:8px 10px;font-size:13px}
@@ -183,7 +197,11 @@ dialog .line{justify-content:space-between;margin-bottom:13px}
   body{background:white}
   .layout{display:block;padding:0;height:auto;min-height:0}
   #reader,#empty{border:none;border-radius:0;overflow:visible}
-  #sidebar{display:none;padding:14px 15px}
+  #sidebar{display:none;padding:0 15px 14px;overflow:visible}
+  .filters{position:sticky;top:0;padding-top:12px;z-index:1;background:white}
+  #categories{gap:7px}
+  .topic-filter{min-height:44px;padding-inline:10px;gap:7px;font-size:14px}
+  .topic-filter .icon{width:16px;height:16px}
   body.browse #sidebar{display:flex}
   body.browse #reader{display:none}
   #back{display:flex;padding:5px 0;font-size:13px;gap:0}
@@ -206,6 +224,12 @@ dialog .line{justify-content:space-between;margin-bottom:13px}
   .part select{max-width:95px}
   .part span{min-width:74px}
   #empty{padding-top:25px}
+}
+@media(min-width:462px) and (max-width:780px){
+  #categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:480px) and (max-width:780px){
+  .filters{position:static}
 }
 @media(max-width:450px){
   .tabs{gap:15px}
