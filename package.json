@@ -1,0 +1,13 @@
+{
+  "name": "prompt-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/manage.mjs start",
+    "stop": "node server/manage.mjs stop",
+    "test": "node --test tests/*.test.mjs",
+    "export": "node server/export.mjs"
+  }
+}

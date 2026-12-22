@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>我的提示词库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23105d4b'/%3E%3Cpath fill='%23fff' d='M5 8q6-1 10 3v14q-4-4-10-3M27 8q-6-1-10 3v14q4-4 10-3'/%3E%3C/svg%3E">
+<style>/* WEB_STYLE */</style>
+</head>
+<body>
+<header class="mast"><div class="frame line">
+  <a class="brand" href="#" aria-label="我的提示词库，返回首页">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#135e4a"/>
+      <path d="M7 11Q13 10 19 14V31Q13 27 7 28Z" fill="#fffcf2"/>
+      <path d="M33 11Q27 10 21 14V31Q27 27 33 28Z" fill="#c7ead7"/>
+      <path d="M26 8H31V21L28.5 19L26 21Z" fill="#f7bf65"/>
+    </svg>
+    <span>我的提示词库</span>
+  </a>
+  <div class="find">
+    <span data-icon="search"></span>
+    <input id="query" type="search" placeholder="搜提示词、场景或想法，比如「先别改」" aria-label="搜索提示词和思路" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </div>
+  <button id="offline" class="subtle" title="下载当前词库，离线也能阅读、搜索和复制"><span data-icon="down"></span>下载离线版</button>
+</div></header>
+<main class="frame layout">
+  <aside id="sidebar" aria-label="方法目录">
+    <div class="scope" aria-label="来源">
+      <button data-source="" aria-pressed="true">全部</button>
+      <button data-source="personal" aria-pressed="false">我的</button>
+      <button data-source="fabric" aria-pressed="false">Fabric 精选</button>
+    </div>
+    <div class="line toolbar">
+      <label><span class="sr">按分类筛选</span><select id="cat"><option value="">全部分类</option></select><span data-icon="chev"></span></label>
+      <span id="count" role="status"></span>
+    </div>
+    <div id="results"></div>
+  </aside>
+  <article id="reader" aria-label="阅读与使用">
+    <div class="sheet">
+      <div class="topline line">
+        <button id="back" class="quiet"><span data-icon="left"></span>目录</button>
+        <div id="meta" class="line"></div>
+        <div class="pager line">
+          <button id="prev" aria-label="上一篇" title="上一篇"><span data-icon="left"></span></button>
+          <span id="position"></span>
+          <button id="next" aria-label="下一篇" title="下一篇"><span data-icon="right"></span></button>
+        </div>
+      </div>
+      <div id="hero">
+        <div><h1 id="title"></h1><p id="idea"></p></div>
+        <div id="art" aria-hidden="true"></div>
+      </div>
+      <div class="tabs line">
+        <button id="studyTab" aria-pressed="true"><span data-icon="book"></span>学习思路</button>
+        <button id="useTab" aria-pressed="false"><span data-icon="prompt"></span>使用提示词</button>
+        <button id="quick" class="primary"></button>
+      </div>
+      <section id="study">
+        <ol id="steps"></ol>
+        <section class="sample"><h2><span data-icon="bulb"></span>举个例子</h2><p id="example"></p></section>
+        <section class="keyline">
+          <h2><span data-icon="quote"></span>为什么这样问</h2>
+          <blockquote id="quote"></blockquote>
+          <p id="why"></p>
+          <details id="contrast"><summary><span>在提示词里看这句话</span><span data-icon="chev"></span></summary><div id="excerpt"></div></details>
+        </section>
+        <section class="practice">
+          <h2><span data-icon="pen"></span>换个场景想一想</h2>
+          <p id="exercise"></p>
+          <details id="solution"><summary><span>查看参考思路</span><span data-icon="chev"></span></summary><p id="answer"></p></details>
+        </section>
+        <section class="also"><h2>相关方法</h2><div class="flex" id="links"></div></section>
+      </section>
+      <section id="use" hidden>
+        <div id="versions" class="flex"></div>
+        <div id="fields"></div>
+        <div class="line addline">
+          <h2>叠加其他方法</h2>
+          <button id="pick" class="quiet"><span data-icon="plus"></span>从词库选择</button>
+        </div>
+        <div class="flex" id="suggest"></div>
+        <div id="combo" hidden>
+          <div class="line toolbar"><label><span class="sr">组合方式</span><select id="mode"><option>同时满足</option><option>分阶段执行</option></select><span data-icon="chev"></span></label><small>按下方顺序生成一段提示词</small></div>
+          <div id="order"></div>
+        </div>
+        <div id="conflict" role="alert" hidden></div>
+        <div class="line preview-title"><h2>复制预览</h2><button id="resetText" class="quiet" hidden>还原预览</button><small id="tip">可以直接修改本次文字</small></div>
+        <textarea id="output" aria-label="本次提示词预览" rows="4" spellcheck="false"></textarea>
+        <div class="line copyline"><small id="note" role="status"></small><button id="template" class="subtle">复制模板</button><button id="copy" class="primary"><span data-icon="copy"></span>复制提示词</button></div>
+      </section>
+      <footer id="credit" hidden></footer>
+    </div>
+  </article>
+  <div id="empty" hidden><span data-icon="search"></span><h2>没有匹配的方法</h2><p>可以换个关键词，或查看其他分类。</p><button id="reset" class="subtle">查看全部</button></div>
+</main>
+<dialog id="choose" aria-labelledby="pickTitle">
+  <div class="line"><h2 id="pickTitle">叠加其他方法</h2><button id="closePick" aria-label="关闭"><span data-icon="x"></span></button></div>
+  <input id="pickQuery" type="search" autocomplete="off" placeholder="搜索其他方法" aria-label="搜索其他方法">
+  <div id="options"></div>
+</dialog>
+<dialog id="fallback"><h2>请手动复制</h2><textarea id="manual" readonly aria-label="请手动复制" rows="9"></textarea><button id="done">完成</button></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="notice"><!-- NOTICE --></template>
+<script type="application/json" id="data">/* LIBRARY */</script>
+<script>/* WEB_APP */</script>
+</body></html>
